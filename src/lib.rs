@@ -309,7 +309,7 @@ mod tests {
         assert!(root.join("Clips/QUANT Clip 1.mp4").is_file());
         assert!(root.join("Recordings/Quiver Recording 1.mp4").is_file());
         assert!(root.join("Voice/QUANT Voice 1.wav").is_file());
-        // Files QUANT did not name stay where the user put them.
+        // Files the app did not name stay where the user put them.
         assert!(root.join("holiday.mp4").is_file());
         let tmp = tempfile::tempdir().unwrap();
         let made = tmp.path().join("song - zvuk.mp3");
@@ -327,6 +327,7 @@ mod tests {
     fn branded_media_keeps_old_clips() {
         let d = tempfile::tempdir().unwrap();
         for (f, kind) in [
+            ("OneApps Clip 1.mp4", "clip"),
             ("QUANT Clip 1.mp4", "clip"),
             ("Quiver Clip 1.mp4", "clip"),
             ("Quiver Recording 1.mp4", "recording"),

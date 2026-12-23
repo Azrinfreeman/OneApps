@@ -1,10 +1,10 @@
-# Keeping QUANT releases safe
+# Keeping OneApps releases safe
 
 ## Before sharing code or filing a report
 
 - Keep credentials, private signing keys, authentication cookies, local configuration and personal data off GitHub. This includes commit messages, issue text, logs, screenshots, archives and build output.
 - Use sample data in screenshots. Remove real pairing codes, QR codes, addresses, account names and local paths. Check the author and committer email before publishing. GitHub provides a [private commit email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
-- The public verification key in `ui/update.cjs` lets the app verify updates. Keep the corresponding private key outside source control. Building and testing QUANT requires no publishing credentials.
+- The public verification key in `ui/update.cjs` lets the app verify updates. Keep the corresponding private key outside source control. Building and testing OneApps requires no publishing credentials.
 - Review staged files with `git diff --cached --stat`. Check the staged changes and outgoing history with [Gitleaks](https://github.com/gitleaks/gitleaks) v8 or later. Do not bypass a warning to push a credential.
 
 ```sh

@@ -471,7 +471,7 @@ fn pick(frozen: Frozen, accent: Color32) -> Result<(Frozen, Option<Picked>)> {
         let class = WNDCLASSW {
             lpfnWndProc: Some(overlay_proc),
             hInstance: GetModuleHandleW(null()),
-            lpszClassName: windows_sys::w!("QUANTShot"),
+            lpszClassName: windows_sys::w!("OneAppsShot"),
             ..Default::default()
         };
         RegisterClassW(&class);
@@ -518,12 +518,12 @@ fn save(img: &image::RgbImage, folder: &Path) -> Result<PathBuf> {
     let dir = folder.join("Images");
     fs::create_dir_all(&dir).map_err(err)?;
     let tmp = tempfile::Builder::new()
-        .prefix(".quant-")
+        .prefix(".oneapps-")
         .tempdir_in(&dir)
         .map_err(err)?;
     let target = tmp
         .path()
-        .join(format!("QUANT Screenshot {}.png", capture::stamp()));
+        .join(format!("OneApps Screenshot {}.png", capture::stamp()));
     img.save(&target).map_err(err)?;
     engine::publish(&target, &dir)
 }
@@ -578,7 +578,7 @@ fn take(app: &AppHandle, mode: Mode, s: &Settings) -> Result<Option<V>> {
         }
     }
 }
-/// `from_window` hides QUANT first and brings it back afterwards.
+/// `from_window` hides OneApps first and brings it back afterwards.
 pub fn start(app: &AppHandle, mode: Mode, from_window: bool) {
     if app.hwnd == 0 || BUSY.swap(true, SeqCst) {
         return;
@@ -702,7 +702,7 @@ mod tests {
     #[test]
     #[ignore = "Reads the real screen"]
     fn picker_preview() {
-        let Ok(path) = std::env::var("QUANT_TEST_SHOT") else {
+        let Ok(path) = std::env::var("ONEAPPS_TEST_SHOT") else {
             return;
         };
         let start = Instant::now();
@@ -744,7 +744,7 @@ mod tests {
             let answer = std::thread::spawn(move || {
                 for _ in 0..200 {
                     std::thread::sleep(Duration::from_millis(10));
-                    let class = windows_sys::w!("QUANTShot");
+                    let class = windows_sys::w!("OneAppsShot");
                     let h = unsafe { FindWindowW(class, null()) };
                     if !h.is_null() {
                         std::thread::sleep(Duration::from_millis(60));

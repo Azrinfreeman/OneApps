@@ -43,7 +43,7 @@ pub fn convert(job: &Job, dir: &Path, stem: &str, cancel: &AtomicBool) -> Result
     {
         return Err("Neplatný formát.".into());
     }
-    let dest = dir.join(format!("{stem} - QUANT.{ext}"));
+    let dest = dir.join(format!("{stem} - OneApps.{ext}"));
     let mut c = Command::new(tool("ffmpeg.exe"));
     c.args([
         "-nostdin",

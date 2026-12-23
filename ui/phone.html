@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101014">
-<title>QUANT</title>
+<title>OneApps</title>
 <style>
 *{box-sizing:border-box}body{color-scheme:dark;margin:auto;max-width:560px;padding:24px 18px;font:16px/1.45 system-ui,sans-serif;background:#101014;color:#f6f6fa}
 header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -27,7 +27,7 @@ button,a{border-radius:14px}a{background:#292c38;color:#c1caff}
 button:active,a:active{filter:brightness(.85)}
 #draft{background:#101218;border:1px solid #343945;border-radius:12px;color:white;min-height:84px}
 </style>
-<header><strong>✥ &nbsp;QUANT</strong><span id="clock"></span></header>
+<header><strong>✥ &nbsp;OneApps</strong><span id="clock"></span></header>
 <section>
 <h2 id="to"></h2>
 <input type="file" id="pick" multiple hidden>
@@ -51,7 +51,7 @@ button:active,a:active{filter:brightness(.85)}
 'use strict';
 const base=globalThis.location?.pathname||'';
 if(base.includes('/p/'))try{
- const {path,entry}=JSON.parse(sessionStorage.getItem('quant-entry'));
+ const {path,entry}=JSON.parse(sessionStorage.getItem('oneapps-entry'));
  if(path===base&&/^\/open\/[a-f0-9]{32}\/$/.test(entry))window.history.replaceState(null,'',entry);
 }catch{}
 const by=id=>document.getElementById(id);
@@ -72,7 +72,7 @@ by('copyNote').onclick=async()=>{
 };
 by('pushNote').onclick=async()=>{
  try{
-  const r=await fetch(base+'note',{method:'POST',headers:{'X-QUANT':'1'},body:by('draft').value});
+  const r=await fetch(base+'note',{method:'POST',headers:{'X-OneApps':'1'},body:by('draft').value});
   if(!r.ok)throw Error();
   by('noteStatus').textContent=t('Odesláno','Sent');
  }catch{by('noteStatus').textContent=t('Přenos selhal','Transfer failed')}
@@ -86,7 +86,7 @@ function tick(){
 }
 function render(files){
  const list=by('list');
- list.textContent=files.length?'':t('Přidej soubory v QUANT. Objeví se tady.','Add files in QUANT and they will appear here.');
+ list.textContent=files.length?'':t('Přidej soubory v OneApps. Objeví se tady.','Add files in OneApps and they will appear here.');
  for(const f of files){
   const row=document.createElement('div'),name=document.createElement('div'),link=document.createElement('a'),size=document.createElement('small');
   row.className='row';name.textContent=f.name;
@@ -140,7 +140,7 @@ function pump(){
   const x=new XMLHttpRequest(),item={name:file.name,fraction:0};
   active.set(x,item);
   x.open('POST',base+'upload/'+encodeURIComponent(file.name));
-  x.setRequestHeader('X-QUANT','1');
+  x.setRequestHeader('X-OneApps','1');
   x.upload.onprogress=e=>{if(e.lengthComputable){item.fraction=e.loaded/e.total;progress()}};
   let cancelled=false;
   x.onabort=()=>{cancelled=true};

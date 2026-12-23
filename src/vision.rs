@@ -182,7 +182,7 @@ fn negative_monitor_coordinates() {
 }
 #[test]
 fn synthetic_ocr() {
-    let Some(path) = std::env::var_os("QUANT_OCR_FIXTURE") else {
+    let Some(path) = std::env::var_os("ONEAPPS_OCR_FIXTURE") else {
         return;
     };
     let img = image::open(path).unwrap().to_rgb8();

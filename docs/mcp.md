@@ -5,14 +5,14 @@ Add this entry to an MCP client that supports stdio. Replace USER with your Wind
 ```json
 {
   "mcpServers": {
-    "quant": {
-      "command": "C:/Users/USER/AppData/Local/Programs/QUANT/tools/node.exe",
-      "args": ["C:/Users/USER/AppData/Local/Programs/QUANT/tools/mcp.cjs"]
+    "oneapps": {
+      "command": "C:/Users/USER/AppData/Local/Programs/OneApps/tools/node.exe",
+      "args": ["C:/Users/USER/AppData/Local/Programs/OneApps/tools/mcp.cjs"]
     }
   }
 }
 ```
 
-Restart the client and ask it to find a tool for translating game chat or suggest a text color for #60E5A0. The server exposes **quant_search** and **quant_color**. QUANT itself can stay closed.
+Restart the client and ask it to find a tool for translating game chat or suggest a text color for #60E5A0. The server exposes **oneapps_search** and **oneapps_color**. OneApps itself can stay closed.
 
-To enable **quant_files** and **quant_inspect**, append the absolute path of a dedicated folder as the second argument. Only regular files directly inside it are supported. The client can read file names, sizes, modification times and SHA-256 hashes. Keep private files out of this folder. No screen capture, clipboard, shell or write tool is exposed.
+To enable **oneapps_files** and **oneapps_inspect**, append the absolute path of a dedicated folder as the second argument. Only regular files directly inside it are supported. The client can read file names, sizes, modification times and SHA-256 hashes. Keep private files out of this folder. No screen capture, clipboard, shell or write tool is exposed.

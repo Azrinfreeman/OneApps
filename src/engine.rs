@@ -80,7 +80,7 @@ pub fn tools() -> PathBuf {
     }
     dir
 }
-/// Bundled copy next to QUANT.exe first, otherwise whatever the system PATH provides.
+/// Bundled copy next to OneApps.exe first, otherwise whatever the system PATH provides.
 pub fn tool(name: &str) -> PathBuf {
     let bundled = tools().join(name);
     if bundled.is_file() {
@@ -586,7 +586,7 @@ fn yt_command(job: &Job, dir: &Path, mode: download::Mode) -> Result<Command> {
         "--progress-delta",
         "0.5",
         "--progress-template",
-        "download:QUANT:%(progress._percent_str)s",
+        "download:OneApps:%(progress._percent_str)s",
         "--no-colors",
         "--socket-timeout",
         "20",
@@ -750,7 +750,7 @@ pub fn download_percent() -> Option<usize> {
 fn percent_line(line: &str) -> Option<usize> {
     let n: f32 = line
         .trim()
-        .strip_prefix("QUANT:")?
+        .strip_prefix("OneApps:")?
         .trim()
         .strip_suffix('%')?
         .parse()
@@ -759,8 +759,8 @@ fn percent_line(line: &str) -> Option<usize> {
 }
 #[test]
 fn download_lines() {
-    assert_eq!(percent_line("QUANT:  24.7%"), Some(25));
-    assert_eq!(percent_line("QUANT:  N/A"), None);
+    assert_eq!(percent_line("OneApps:  24.7%"), Some(25));
+    assert_eq!(percent_line("OneApps:  N/A"), None);
     assert_eq!(percent_line("other 23%"), None);
 }
 pub(crate) fn run(mut cmd: Command, dir: &Path, cancel: &AtomicBool) -> Result<()> {
@@ -942,7 +942,7 @@ pub fn process(job: Job, output: &Path, cancel: &AtomicBool) -> Result<PathBuf> 
     check(cancel)?;
     fs::create_dir_all(output).map_err(err)?;
     let tmp = tempfile::Builder::new()
-        .prefix(".quant-")
+        .prefix(".oneapps-")
         .tempdir_in(output)
         .map_err(err)?;
     let dir = tmp.path();
@@ -1085,13 +1085,14 @@ pub fn subfolder(name: &str) -> &'static str {
         None => "Images",
     }
 }
-/// Moves QUANT media from older versions out of the root into the
-/// subfolders. Only files QUANT named itself, the folder may hold other files.
+/// Moves OneApps and legacy media from older versions out of the root into the
+/// subfolders. Only files the app named itself, the folder may hold other files.
 pub fn tidy(folder: &Path) {
     for e in fs::read_dir(folder).into_iter().flatten().flatten() {
         let path = e.path();
         let name = e.file_name().to_string_lossy().into_owned();
-        let ours = name.starts_with("QUANT ")
+        let ours = name.starts_with("OneApps ")
+            || name.starts_with("QUANT ")
             || matches!(library_kind(&name), Some("clip" | "recording"));
         if ours && path.is_file() && library_kind(&name).is_some() {
             let name = e.file_name();
@@ -1111,7 +1112,8 @@ fn library_kind(name: &str) -> Option<&'static str> {
     let ext = Path::new(name).extension()?.to_str()?.to_ascii_lowercase();
     Some(match ext.as_str() {
         "mp4" | "mkv" | "mov" | "webm" | "avi"
-            if name.starts_with("QUANT Clip")
+            if name.starts_with("OneApps Clip")
+                || name.starts_with("QUANT Clip")
                 || name.starts_with("Quiver Clip")
                 || name.starts_with("Vectra Clip")
                 || name.starts_with("Vectra-Clip-") =>
@@ -1119,7 +1121,8 @@ fn library_kind(name: &str) -> Option<&'static str> {
             "clip"
         }
         "mp4" | "mkv" | "mov" | "webm" | "avi"
-            if name.starts_with("QUANT Recording")
+            if name.starts_with("OneApps Recording")
+                || name.starts_with("QUANT Recording")
                 || name.starts_with("Quiver Recording")
                 || name.starts_with("Vectra Recording")
                 || name.starts_with("Vectra-Recording-") =>
@@ -1127,7 +1130,7 @@ fn library_kind(name: &str) -> Option<&'static str> {
             "recording"
         }
         "mp4" | "mkv" | "mov" | "webm" | "avi" => "video",
-        "wav" if name.starts_with("QUANT Voice") => "voice",
+        "wav" if name.starts_with("OneApps Voice") || name.starts_with("QUANT Voice") => "voice",
         "mp3" | "wav" | "flac" | "m4a" | "ogg" | "opus" | "aac" => "audio",
         "png" | "jpg" | "jpeg" | "webp" | "gif" | "bmp" => "image",
         _ => return None,
@@ -1233,7 +1236,7 @@ pub fn thumbnail(file: &Path, cache: &Path) -> Result<PathBuf> {
     Err("Náhled se nepodařilo vytvořit.".into())
 }
 
-/// Stream copy, so the cut snaps to the nearest earlier keyframe (QUANT records one per second).
+/// Stream copy, so the cut snaps to the nearest earlier keyframe (OneApps records one per second).
 pub fn trim(file: &Path, start: f64, end: f64) -> Result<PathBuf> {
     if !(start >= 0.0 && end - start >= 0.5) {
         return Err("Konec výřezu musí být aspoň půl sekundy za začátkem.".into());
@@ -1242,7 +1245,7 @@ pub fn trim(file: &Path, start: f64, end: f64) -> Result<PathBuf> {
     let ext = file.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let stem = file.file_stem().unwrap_or_default().to_string_lossy();
     let tmp = tempfile::Builder::new()
-        .prefix(".quant-")
+        .prefix(".oneapps-")
         .tempdir_in(folder)
         .map_err(err)?;
     let out = tmp.path().join(format!("{stem} (výřez).{ext}"));

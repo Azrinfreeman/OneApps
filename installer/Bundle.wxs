@@ -1,10 +1,10 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
-  <Bundle Name="QUANT" Manufacturer="QUANT" Version="$(var.Version)" UpgradeCode="1AE67876-89B8-45D5-BCED-20145A0FDDC2" IconSourceFile="$(var.Icon)">
+  <Bundle Name="OneApps" Manufacturer="OneApps" Version="$(var.Version)" UpgradeCode="D811CEFB-171F-4B9C-A15C-8BDABB8FE439" IconSourceFile="$(var.Icon)">
     <BootstrapperApplication>
-      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="" SuppressOptionsUI="yes" ShowVersion="yes" LaunchTarget="[LocalAppDataFolder]Programs\QUANT\QUANT.exe"/>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="" SuppressOptionsUI="yes" ShowVersion="yes" LaunchTarget="[LocalAppDataFolder]Programs\OneApps\OneApps.exe"/>
     </BootstrapperApplication>
     <Chain>
-      <MsiPackage SourceFile="$(var.Msi)" Compressed="no" Vital="yes" DownloadUrl="https://github.com/noqter/QUANT/releases/download/v$(var.Version)/QUANT-Setup.msi" />
+      <MsiPackage SourceFile="$(var.Msi)" Compressed="no" Vital="yes" DownloadUrl="https://github.com/Azrinfreeman/OneApps/releases/download/v$(var.Version)/OneApps-Setup.msi" />
     </Chain>
   </Bundle>
 </Wix>

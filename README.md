@@ -1,17 +1,17 @@
-<h1 align="center">QUANT</h1>
+<h1 align="center">OneApps</h1>
 <p align="center">Record game clips, translate chat and connect your phone.<br><b>99 tools in one Windows app.</b></p>
 
 <p align="center">
-  <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
+  <a href="https://github.com/Azrinfreeman/OneApps/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Azrinfreeman/OneApps?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows_10_%2F_11-x64-79b8ff?style=flat-square&amp;labelColor=19191d">
-  <a href="https://github.com/noqter/QUANT/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/noqter/QUANT/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
-  <img alt="README visits since the counter was added" src="https://hits.sh/github.com/noqter/QUANT.svg?style=flat-square&amp;label=Visits&amp;color=60e5a0&amp;labelColor=19191d">
+  <a href="https://github.com/Azrinfreeman/OneApps/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/Azrinfreeman/OneApps/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
+  <img alt="README visits since the counter was added" src="https://hits.sh/github.com/Azrinfreeman/OneApps.svg?style=flat-square&amp;label=Visits&amp;color=60e5a0&amp;labelColor=19191d">
 </p>
 
 <p align="center">
-  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.exe"><img alt="Download QUANT for Windows" src="https://img.shields.io/badge/Download_QUANT-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
-  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.msi">Offline installer</a> · <a href="https://github.com/noqter/QUANT/releases/latest">Release notes</a><br>
-  <a href="https://github.com/noqter/QUANT/archive/refs/heads/main.zip">Source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
+  <a href="https://github.com/Azrinfreeman/OneApps/releases/latest/download/OneApps-Setup.exe"><img alt="Download OneApps for Windows" src="https://img.shields.io/badge/Download_OneApps-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
+  <a href="https://github.com/Azrinfreeman/OneApps/releases/latest/download/OneApps-Setup.msi">Offline installer</a> · <a href="https://github.com/Azrinfreeman/OneApps/releases/latest">Release notes</a><br>
+  <a href="https://github.com/Azrinfreeman/OneApps/archive/refs/heads/main.zip">Source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
 </p>
 
 ## One app, two layouts
@@ -28,27 +28,27 @@ Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include
     <td valign="top">Browse tools in two columns with descriptions. Select <b>Compact</b> to shrink the window.</td>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/menu-compact.png"><img src="docs/menu-compact.png" alt="Compact QUANT menu with a single list and the Expand button" width="100%"></a></td>
-    <td align="center" valign="top"><a href="docs/menu.png"><img src="docs/menu.png" alt="Expanded QUANT menu with two columns and the Compact button" width="100%"></a></td>
+    <td align="center" valign="top"><a href="docs/menu-compact.png"><img src="docs/menu-compact.png" alt="Compact OneApps menu with a single list and the Expand button" width="100%"></a></td>
+    <td align="center" valign="top"><a href="docs/menu.png"><img src="docs/menu.png" alt="Expanded OneApps menu with two columns and the Compact button" width="100%"></a></td>
   </tr>
 </table>
 
-## Inside QUANT
+## Inside OneApps
 
 Select a screenshot for a closer look. These previews use demo data.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="docs/tools/clipping.png"><img width="100%" src="docs/tools/clipping.png" alt="QUANT Clipping window"></a><br><b>Clipping</b><br>Save the last seconds of gameplay with a hotkey.</td>
-    <td width="50%" valign="top"><a href="docs/tools/display.png"><img width="100%" src="docs/tools/display.png" alt="QUANT Display colour window"></a><br><b>Display colour</b><br>Bring out shadow detail and save a profile for each game.</td>
+    <td width="50%" valign="top"><a href="docs/tools/clipping.png"><img width="100%" src="docs/tools/clipping.png" alt="OneApps Clipping window"></a><br><b>Clipping</b><br>Save the last seconds of gameplay with a hotkey.</td>
+    <td width="50%" valign="top"><a href="docs/tools/display.png"><img width="100%" src="docs/tools/display.png" alt="OneApps Display colour window"></a><br><b>Display colour</b><br>Bring out shadow detail and save a profile for each game.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="docs/tools/mixer.png"><img width="100%" src="docs/tools/mixer.png" alt="QUANT App mixer window"></a><br><b>App mixer</b><br>Balance voice chat, music and game audio separately.</td>
-    <td width="50%" valign="top"><a href="docs/tools/translate.png"><img width="100%" src="docs/tools/translate.png" alt="QUANT Live Translator window"></a><br><b>Live Translator</b><br>Translate chat on screen or write a reply in another language.</td>
+    <td width="50%" valign="top"><a href="docs/tools/mixer.png"><img width="100%" src="docs/tools/mixer.png" alt="OneApps App mixer window"></a><br><b>App mixer</b><br>Balance voice chat, music and game audio separately.</td>
+    <td width="50%" valign="top"><a href="docs/tools/translate.png"><img width="100%" src="docs/tools/translate.png" alt="OneApps Live Translator window"></a><br><b>Live Translator</b><br>Translate chat on screen or write a reply in another language.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="docs/tools/disk.png"><img width="100%" src="docs/tools/disk.png" alt="QUANT Disk map window"></a><br><b>Disk map</b><br>Find large folders and see what takes up space.</td>
-    <td width="50%" valign="top"><a href="docs/tools/sorter.png"><img width="100%" src="docs/tools/sorter.png" alt="QUANT Auto Sorter window"></a><br><b>Auto Sorter</b><br>Preview where files will go before moving them.</td>
+    <td width="50%" valign="top"><a href="docs/tools/disk.png"><img width="100%" src="docs/tools/disk.png" alt="OneApps Disk map window"></a><br><b>Disk map</b><br>Find large folders and see what takes up space.</td>
+    <td width="50%" valign="top"><a href="docs/tools/sorter.png"><img width="100%" src="docs/tools/sorter.png" alt="OneApps Auto Sorter window"></a><br><b>Auto Sorter</b><br>Preview where files will go before moving them.</td>
   </tr>
 </table>
 
@@ -73,29 +73,29 @@ Select any tool name to see its window.
 
 ## First launch
 
-Run **QUANT-Setup.exe**, then open **QUANT** from Start. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a tool. Select its star to pin it to **Favorites**.
+Run **OneApps-Setup.exe**, then open **OneApps** from Start. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a tool. Select its star to pin it to **Favorites**.
 
 > [!TIP]
-> QUANT buffers clips in the background by default. To turn this off, go to **Settings → General → Auto-start clips**.
+> OneApps buffers clips in the background by default. To turn this off, go to **Settings → General → Auto-start clips**.
 
 <details>
-<summary><b>How do I update QUANT?</b></summary>
+<summary><b>How do I update OneApps?</b></summary>
 
-Save any clips you want to keep, then select **Update now** when prompted. QUANT verifies the download and closes for installation. Reopen it from Start. You can also use **Settings → General → Check now**.
+Save any clips you want to keep, then select **Update now** when prompted. OneApps verifies the download and closes for installation. Reopen it from Start. You can also use **Settings → General → Check now**.
 
 </details>
 
 ## Source code
 
-QUANT is open source under the [MIT license](LICENSE). Download the [source ZIP](https://github.com/noqter/QUANT/archive/refs/heads/main.zip) or clone the repository.
+OneApps is open source under the [MIT license](LICENSE). Download the [source ZIP](https://github.com/Azrinfreeman/OneApps/archive/refs/heads/main.zip) or clone the repository.
 
 ```sh
-git clone https://github.com/noqter/QUANT.git
+git clone https://github.com/Azrinfreeman/OneApps.git
 ```
 
 The [Windows build guide](docs/build.md) covers compilation, testing and packaging. The app is in [src](src), the Windows capture and networking code in [src/native](src/native), and the interface resources and Node.js helpers in [ui](ui). Third-party components retain their [own licenses](THIRD_PARTY.md).
 
-[Czech guide](docs/guide-cs.md) · [MCP setup](docs/mcp.md) · [Report an issue](https://github.com/noqter/QUANT/issues)
+[Czech guide](docs/guide-cs.md) · [MCP setup](docs/mcp.md) · [Report an issue](https://github.com/Azrinfreeman/OneApps/issues)
 
 Some tools depend on Windows media features, drivers or external services.
 

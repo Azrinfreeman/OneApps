@@ -387,7 +387,7 @@ impl Panel {
             if let Some(wav) = s.writer.take() {
                 s.saved = Some(wav.finish());
             } else {
-                let name = format!("QUANT Voice {}.wav", chrono::Local::now().format("%Y-%m-%d %H-%M-%S"));
+                let name = format!("OneApps Voice {}.wav", chrono::Local::now().format("%Y-%m-%d %H-%M-%S"));
                 let folder = folder.join("Voice");
                 match fs::create_dir_all(&folder).and_then(|_| Wav::create(folder.join(name))) {
                     Ok(wav) => {

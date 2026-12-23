@@ -53,9 +53,9 @@ fn main() {
     }
     winresource::WindowsResource::new()
         .set_icon("icon.ico")
-        .set("ProductName", "QUANT")
-        .set("FileDescription", "QUANT")
-        .set("OriginalFilename", "QUANT.exe")
+        .set("ProductName", "OneApps")
+        .set("FileDescription", "OneApps")
+        .set("OriginalFilename", "OneApps.exe")
         .compile()
         .unwrap()
 }

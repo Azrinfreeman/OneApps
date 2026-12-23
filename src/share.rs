@@ -261,8 +261,8 @@ impl App {
             controls::hint(
                 ui,
                 t(
-                    "Nech QUANT spuštěný. Příjemce má 30 minut na zahájení stahování.",
-                    "Keep QUANT running. The recipient has 30 minutes to start downloading.",
+                    "Nech OneApps spuštěný. Příjemce má 30 minut na zahájení stahování.",
+                    "Keep OneApps running. The recipient has 30 minutes to start downloading.",
                 ),
             );
         } else if let Some(u) = &mut p.upload {
@@ -318,8 +318,8 @@ impl App {
             controls::hint(
                 ui,
                 t(
-                    "Nech QUANT spuštěný. Automatický náhled v chatu může odkaz spotřebovat. Pošli ho bez náhledu.",
-                    "Keep QUANT running. Disable chat link previews so they don't use up the link.",
+                    "Nech OneApps spuštěný. Automatický náhled v chatu může odkaz spotřebovat. Pošli ho bez náhledu.",
+                    "Keep OneApps running. Disable chat link previews so they don't use up the link.",
                 ),
             );
         }

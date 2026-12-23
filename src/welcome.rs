@@ -110,7 +110,7 @@ impl App {
             };
             if step==0{
                 greeting_art(&p,pos2(center.x,cy-if small{40.}else{65.}),age,en,small);
-                title(t("Začínáme s QUANT","Meet QUANT"),cy+if small{12.}else{20.});
+                title(t("Začínáme s OneApps","Meet OneApps"),cy+if small{12.}else{20.});
                 description(t("Otoč kolečkem nebo klikni na Další. Ukážeme ti nástroje, klipy a klávesové zkratky.","Scroll to learn how to find a tool, save a clip and set up shortcuts."),cy+if small{34.}else{54.});
             }else if step<3{
                 let shortcut=&self.p.record.keys[2];
@@ -144,8 +144,8 @@ impl App {
                 }
             }else{
                 let top=cy-if small{87.}else{130.};
-                title(t("Připrav si QUANT","Make QUANT yours"),top+14.);
-                description(t("Zkratky změníš v Nastavení → Zkratky. Křížkem QUANT schováš do oznamovací oblasti.","Edit shortcuts in Settings → Keybinds. Closing the window keeps QUANT in the system tray."),top+if small{34.}else{44.});
+                title(t("Připrav si OneApps","Make OneApps yours"),top+14.);
+                description(t("Zkratky změníš v Nastavení → Zkratky. Křížkem OneApps schováš do oznamovací oblasti.","Edit shortcuts in Settings → Keybinds. Closing the window keeps OneApps in the system tray."),top+if small{34.}else{44.});
                 let mut options=ui.new_child(UiBuilder::new().max_rect(area.with_min_y(top+if small{75.}else{112.})));
                 options.spacing_mut().item_spacing.y=4.;
                 self.startup_option(&mut options);
@@ -194,7 +194,7 @@ impl App {
         }
         self.a.ctx.request_repaint();
     }
-    /// The window that greets the user when Windows starts QUANT.
+    /// The window that greets the user when Windows starts OneApps.
     pub fn hello_ui(&mut self, ctx: &Context) {
         let en = self.p.en;
         let t = |cs, eng| tr(en, cs, eng);
@@ -237,7 +237,7 @@ impl App {
             p.text(
                 pos2(center.x, cy + if small { 22. } else { 30. }),
                 Align2::CENTER_CENTER,
-                t("QUANT je připraven", "QUANT is ready"),
+                t("OneApps je připraven", "OneApps is ready"),
                 controls::font(if small { 20. } else { 30. }, true),
                 TEXT,
             );

@@ -86,7 +86,7 @@ void publish(Traffic& traffic,Meter& meter,UINT64 elapsed) {
 }
 
 int measure(Shared* data,HANDLE parent,const wchar_t* key) {
-    const std::wstring name=std::wstring(L"QUANT-Downloads-")+key;
+    const std::wstring name=std::wstring(L"OneApps-Downloads-")+key;
     struct Properties { EVENT_TRACE_PROPERTIES props; wchar_t logger[128]; } p{};
     p.props.Wnode.BufferSize=sizeof(p);
     p.props.Wnode.Flags=WNODE_FLAG_TRACED_GUID;
@@ -144,7 +144,7 @@ struct Session {
     }
 };
 std::wstring channel(const wchar_t* key) {
-    return std::wstring(L"Local\\QuantLimiter-") + key;
+    return std::wstring(L"Local\\OneAppsLimiter-") + key;
 }
 
 struct Api {

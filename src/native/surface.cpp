@@ -142,10 +142,10 @@ HRESULT Zone::Drop(IDataObject* obj,DWORD,POINTL p,DWORD* effect){
 Zone::Zone(Surface* s,int k):owner(s),kind(k){
     WNDCLASSW cls{};
     cls.hInstance=GetModuleHandleW(nullptr);cls.lpfnWndProc=proc;
-    cls.lpszClassName=L"QUANT.Surface";cls.hCursor=LoadCursorW(nullptr,MAKEINTRESOURCEW(32649));
+    cls.lpszClassName=L"OneApps.Surface";cls.hCursor=LoadCursorW(nullptr,MAKEINTRESOURCEW(32649));
     RegisterClassW(&cls);
     h=CreateWindowExW(WS_EX_LAYERED|WS_EX_TOOLWINDOW|WS_EX_TOPMOST|WS_EX_NOACTIVATE,
-        cls.lpszClassName,L"QUANT",WS_POPUP,0,0,0,0,nullptr,nullptr,cls.hInstance,nullptr);
+        cls.lpszClassName,L"OneApps",WS_POPUP,0,0,0,0,nullptr,nullptr,cls.hInstance,nullptr);
     if(!h)return;
     SetWindowLongPtrW(h,GWLP_USERDATA,LONG_PTR(this));
     SetWindowDisplayAffinity(h,WDA_EXCLUDEFROMCAPTURE);

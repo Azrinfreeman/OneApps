@@ -1145,7 +1145,7 @@
   },
   {
     "id": "island",
-    "title": "QUANT Island",
+    "title": "OneApps Island",
     "sub": "Music, stats and quick actions",
     "type": "island",
     "tags": "hudba music overlay spotify dynamic island widget",
@@ -1155,7 +1155,7 @@
   },
   {
     "id": "portal",
-    "title": "QUANT Portal",
+    "title": "OneApps Portal",
     "sub": "Drop files and text to your phone",
     "type": "portal",
     "tags": "mobil přenos transfer wifi phone qr link",
@@ -1165,7 +1165,7 @@
   },
   {
     "id": "deck",
-    "title": "QUANT Deck",
+    "title": "OneApps Deck",
     "sub": "Your phone control deck",
     "type": "deck",
     "tags": "mobil phone wifi stream deck ovládání shortcuts",
@@ -1175,7 +1175,7 @@
   },
   {
     "id": "pulse",
-    "title": "QUANT Pulse",
+    "title": "OneApps Pulse",
     "sub": "Last 30 seconds of performance",
     "type": "pulse",
     "tags": "cpu gpu lag fps disk výkon ram performance",
@@ -1185,7 +1185,7 @@
   },
   {
     "id": "pocket",
-    "title": "QUANT Pocket",
+    "title": "OneApps Pocket",
     "sub": "Collect and drag files together",
     "type": "pocket",
     "tags": "files soubory kapsa zip drag drop convert",

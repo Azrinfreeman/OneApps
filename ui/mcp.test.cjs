@@ -12,14 +12,14 @@ function run(folder,...requests){
 }
 const call=(name,args)=>({method:'tools/call',params:{name,arguments:args}});
 test('No filesystem tools by default',()=>{
-  const [list,color,search,blocked]=run([],{method:'tools/list'},call('quant_color',{hex:'#60e5a0'}),call('quant_search',{query:'OCR'}),call('quant_files',{}));
+  const [list,color,search,blocked]=run([],{method:'tools/list'},call('oneapps_color',{hex:'#60e5a0'}),call('oneapps_search',{query:'OCR'}),call('oneapps_files',{}));
   assert.equal(list.result.tools.length,2);
   assert.deepEqual(JSON.parse(color.result.content[0].text).rgb,[96,229,160]);
   assert.match(search.result.content[0].text,/Live OCR/);
   assert.equal(blocked.error.code,-32602);
 });
 test('Only files inside the chosen directory',()=>{
-  const [file,bad,ads]=run([__dirname],...['en.json','../Cargo.toml','en.json:stream'].map(name=>call('quant_inspect',{name})));
+  const [file,bad,ads]=run([__dirname],...['en.json','../Cargo.toml','en.json:stream'].map(name=>call('oneapps_inspect',{name})));
   assert.match(file.result.content[0].text,/sha256/);
   assert.ok(bad.result.isError&&ads.result.isError);
 });

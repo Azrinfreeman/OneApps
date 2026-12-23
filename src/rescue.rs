@@ -1,7 +1,7 @@
 use super::*;
 use eframe::egui;
 use layout::{action_cell, choose, primary, tr};
-use quant::workshop::{Scan, duplicates};
+use oneapps::workshop::{Scan, duplicates};
 use windows_sys::Win32::{
     Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives},
     UI::Shell::ShellExecuteW,

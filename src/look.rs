@@ -1,5 +1,5 @@
 //! Appearance: accent colour, motion, start page, tool order and badges.
-//! The defaults keep the original QUANT look.
+//! The defaults keep the original OneApps look.
 use super::*;
 use controls::{dropdown, hint, number, row, setting};
 use layout::{DEFAULT_ACCENT, TEXT, tr};
@@ -16,7 +16,7 @@ pub enum Order {
 #[derive(Serialize, Deserialize, Clone, PartialEq)]
 #[serde(default)]
 pub struct Settings {
-    /// None is the QUANT green.
+    /// None is the OneApps green.
     pub accent: Option<[u8; 3]>,
     /// Percent of the normal animation time. 0 = no animations.
     pub motion: u32,

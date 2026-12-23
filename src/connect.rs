@@ -527,8 +527,8 @@ impl Panel {
         }
         let description = match mode {
             "portal" => t(
-                "Sdílí vybrané soubory a text oběma směry. Při přenosu můžeš QUANT minimalizovat.",
-                "Shares selected files and text both ways. You can minimize QUANT during transfers.",
+                "Sdílí vybrané soubory a text oběma směry. Při přenosu můžeš OneApps minimalizovat.",
+                "Shares selected files and text both ways. You can minimize OneApps during transfers.",
             ),
             "deck" => t(
                 "Telefon ovládá tlačítka nastavená níže, včetně vybraných programů. Povol jen vlastní zařízení.",

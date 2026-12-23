@@ -59,7 +59,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             pages: vec![Page {
-                name: "QUANT".into(),
+                name: "OneApps".into(),
                 trigger: String::new(),
                 keys: [0, 1, 2, 7, 3, 8, 4, 5, 6].map(KeySpec::new).to_vec(),
             }],

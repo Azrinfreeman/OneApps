@@ -436,7 +436,7 @@ impl App {
         text(
             p,
             c + vec2(if small { 19. } else { 23. }, 0.),
-            "QUANT",
+            "OneApps",
             if small {
                 16.
             } else if narrow {

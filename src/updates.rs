@@ -44,9 +44,9 @@ fn feed() -> std::process::Command {
 }
 pub fn clear_staged() {
     let name: String = read("update-stage");
-    if name.len() != 12
-        || !name.starts_with("QUANT-")
-        || !name[6..].bytes().all(|c| c.is_ascii_alphanumeric())
+    if name.len() != 14
+        || !name.starts_with("OneApps-")
+        || !name[8..].bytes().all(|c| c.is_ascii_alphanumeric())
     {
         return;
     }
@@ -57,7 +57,7 @@ pub fn clear_staged() {
     }) {
         return;
     }
-    for file in ["QUANT-Setup.exe", "QUANT-Setup.msi"] {
+    for file in ["OneApps-Setup.exe", "OneApps-Setup.msi"] {
         let _ = fs::remove_file(path.join(file));
     }
     if fs::remove_dir(path).is_ok() {
@@ -83,7 +83,7 @@ impl Panel {
         std::thread::spawn(move || {
             use std::io::BufRead;
             let run = || -> Option<tempfile::TempDir> {
-                let temp = tempfile::Builder::new().prefix("QUANT-").tempdir().ok()?;
+                let temp = tempfile::Builder::new().prefix("OneApps-").tempdir().ok()?;
                 let mut child = feed()
                     .arg(tag)
                     .arg(temp.path())
@@ -100,8 +100,8 @@ impl Panel {
                     }
                 }
                 (child.wait().ok()?.success()
-                    && temp.path().join("QUANT-Setup.exe").is_file()
-                    && temp.path().join("QUANT-Setup.msi").is_file())
+                    && temp.path().join("OneApps-Setup.exe").is_file()
+                    && temp.path().join("OneApps-Setup.msi").is_file())
                 .then_some(temp)
             };
             let _ = tx.send(run());
@@ -133,7 +133,7 @@ impl Panel {
         }
         if self.updated {
             let t = |a, b| tr(en, a, b);
-            let modal = Modal::new(Id::new("quant-updated"))
+            let modal = Modal::new(Id::new("oneapps-updated"))
                 .frame(Frame::new().fill(PANEL).corner_radius(13).inner_margin(18))
                 .show(ctx, |ui| {
                     let screen = ui.ctx().screen_rect().size();
@@ -143,7 +143,7 @@ impl Panel {
                         ui.heading(format!("{} {VERSION}", t("Aktualizováno na", "Updated to")));
                     });
                     ui.add_space(4.);
-                    ui.label(t("QUANT je nainstalovaný a běží. Co je nového:", "QUANT is installed and running. What's new:"));
+                    ui.label(t("OneApps je nainstalovaný a běží. Co je nového:", "OneApps is installed and running. What's new:"));
                     ui.add_space(6.);
                     ScrollArea::vertical().max_height(screen.y - 170.).show(ui, |ui| {
                         for (cs, en_) in NEWS {
@@ -173,7 +173,7 @@ impl Panel {
             }
         }
         if !busy && let Some(temp) = self.ready.take() {
-            let exe = temp.path().join("QUANT-Setup.exe");
+            let exe = temp.path().join("OneApps-Setup.exe");
             if std::process::Command::new(exe)
                 .current_dir(temp.path())
                 .args(["/passive", "/norestart"])
@@ -218,14 +218,14 @@ impl Panel {
         let newer = version(&tag) > version(VERSION);
         let error = version(&tag).is_none();
         let mut close = false;
-        let modal = Modal::new(Id::new("quant-update"))
+        let modal = Modal::new(Id::new("oneapps-update"))
             .frame(Frame::new().fill(PANEL).corner_radius(13).inner_margin(16))
             .show(ctx, |ui| {
                 ui.set_width(290.);
                 ui.heading(if newer {
-                    format!("QUANT {tag}")
+                    format!("OneApps {tag}")
                 } else {
-                    format!("QUANT {VERSION}")
+                    format!("OneApps {VERSION}")
                 });
                 ui.add_space(6.);
                 if self.transfer.is_some(){
@@ -239,8 +239,8 @@ impl Panel {
                     t("Nejdřív dokonči nahrávání nebo probíhající úlohu.","Finish recording or the active task first.")
                 }else if newer {
                     t(
-                        "QUANT stáhne a ověří instalátor, zavře se a nainstaluje novou verzi. Pak se sám znovu otevře a ukáže, co je nového. Neuložená historie klipů se vymaže.",
-                        "QUANT will download and verify the installer, close and install the new version. Then it reopens on its own and shows what's new. Unsaved clip history will be lost.",
+                        "OneApps stáhne a ověří instalátor, zavře se a nainstaluje novou verzi. Pak se sám znovu otevře a ukáže, co je nového. Neuložená historie klipů se vymaže.",
+                        "OneApps will download and verify the installer, close and install the new version. Then it reopens on its own and shows what's new. Unsaved clip history will be lost.",
                     )
                 } else if error {
                     t(
@@ -267,7 +267,7 @@ impl Panel {
                     if error || self.failed {
                         ui.hyperlink_to(
                             "GitHub Releases",
-                            "https://github.com/noqter/QUANT/releases/latest",
+                            "https://github.com/Azrinfreeman/OneApps/releases/latest",
                         );
                     }
                     close |= ui

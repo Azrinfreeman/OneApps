@@ -13,10 +13,10 @@ jobs:
       - name: Check Windows sources
         run: cargo check --locked --all-targets
       - name: Test capture recovery
-        run: cargo test --locked --bin QUANT desktop_access_returns_after_unlock
+        run: cargo test --locked --bin OneApps desktop_access_returns_after_unlock
       - name: Test map layout
-        run: cargo test --locked --bin QUANT storage::layout_ratios
+        run: cargo test --locked --bin OneApps storage::layout_ratios
       - name: Test update prompts
-        run: cargo test --locked --bin QUANT "updates::"
+        run: cargo test --locked --bin OneApps "updates::"
       - name: Test display profiles and map changes
-        run: cargo test --locked --bin QUANT -- profile_updates_and_visibility recycle_updates_map_without_touching_disk
+        run: cargo test --locked --bin OneApps -- profile_updates_and_visibility recycle_updates_map_without_touching_disk

@@ -19,7 +19,7 @@ pub struct Panel {
     needs_keys: bool,
     pub needs_source: bool,
 }
-const REPORTS: &str = "https://github.com/noqter/QUANT/issues";
+const REPORTS: &str = "https://github.com/Azrinfreeman/OneApps/issues";
 
 // The public draft is deliberately separate from private notes and file paths.
 fn issue_url(id: &str, title: &str, description: &str) -> Option<String> {
@@ -28,10 +28,10 @@ fn issue_url(id: &str, title: &str, description: &str) -> Option<String> {
         return None;
     }
     let mut url = url::Url::parse(&format!("{REPORTS}/new")).ok()?;
-    let body = format!("QUANT {} · Windows x64 · `{id}`\n\n{description}", env!("CARGO_PKG_VERSION"));
+    let body = format!("OneApps {} · Windows x64 · `{id}`\n\n{description}", env!("CARGO_PKG_VERSION"));
     let summary: String = description.lines().next()?.chars().take(65).collect();
     url.query_pairs_mut()
-        .append_pair("title", &format!("[QUANT] {title} — {summary}"))
+        .append_pair("title", &format!("[OneApps] {title} — {summary}"))
         .append_pair("body", &body);
     (url.as_str().len() <= 1900).then(|| url.into())
 }
@@ -42,10 +42,10 @@ fn report_link_is_scoped_and_encoded() {
     let link = issue_url("capture", "Nahrávání", text).unwrap();
     let url = url::Url::parse(&link).unwrap();
     assert_eq!(url.host_str(), Some("github.com"));
-    assert_eq!(url.path(), "/noqter/QUANT/issues/new");
+    assert_eq!(url.path(), "/Azrinfreeman/OneApps/issues/new");
     let query: HashMap<_, _> = url.query_pairs().collect();
     assert_eq!(query.len(), 2);
-    assert!(query["title"].starts_with("[QUANT] Nahrávání"));
+    assert!(query["title"].starts_with("[OneApps] Nahrávání"));
     assert!(query["body"].ends_with(text));
     assert!(query["body"].contains(env!("CARGO_PKG_VERSION")));
     assert!(issue_url("x", "Test", "  ").is_none());
@@ -117,8 +117,8 @@ pub(super) fn message(en: bool, code: &str) -> String {
         ),
         "self" => tr(
             en,
-            "Bod míří na QUANT. Přesuň okno stranou.",
-            "Point over QUANT. Move the window aside.",
+            "Bod míří na OneApps. Přesuň okno stranou.",
+            "Point over OneApps. Move the window aside.",
         ),
         "active" => tr(
             en,
@@ -172,8 +172,8 @@ pub(super) fn message(en: bool, code: &str) -> String {
         ),
         "excludeFailed" => tr(
             en,
-            "Windows nedokázal skrýt QUANT v záznamu. Vyber konkrétní okno nebo vypni vynechání QUANT.",
-            "Windows could not exclude QUANT. Select a window or disable QUANT exclusion.",
+            "Windows nedokázal skrýt OneApps v záznamu. Vyber konkrétní okno nebo vypni vynechání OneApps.",
+            "Windows could not exclude OneApps. Select a window or disable OneApps exclusion.",
         ),
         "desktopDenied" => tr(
             en,
@@ -1074,13 +1074,13 @@ impl App {
                     if c.window == 0 {
                         switch(
                             ui,
-                            &mut c.exclude_quant,
+                            &mut c.exclude_oneapps,
                             t(
-                                "Vynechat QUANT ze záznamů a klipů",
-                                "Exclude QUANT from recordings and clips",
+                                "Vynechat OneApps ze záznamů a klipů",
+                                "Exclude OneApps from recordings and clips",
                             ),
                         );
-                        if c.exclude_quant {
+                        if c.exclude_oneapps {
                             hint(
                                 ui,
                                 t(
@@ -1129,7 +1129,7 @@ impl App {
                         hint(
                             ui,
                             t(
-                                "Když jsou pevné FPS vypnuté, QUANT šetří GPU vynecháním stejných snímků. Délka videa i zvuk zůstanou stejné.",
+                                "Když jsou pevné FPS vypnuté, OneApps šetří GPU vynecháním stejných snímků. Délka videa i zvuk zůstanou stejné.",
                                 "Leave off to skip unchanged frames and reduce GPU load. Video duration and audio stay the same.",
                             ),
                         );
@@ -1266,7 +1266,7 @@ impl App {
                     t("Záznam", "Recording"),
                     t("Klipování", "Clipping"),
                     t("Uložit klip", "Save clip"),
-                    t("Otevřít QUANT", "Open QUANT"),
+                    t("Otevřít OneApps", "Open OneApps"),
                     t("Snímek obrazovky", "Screenshot"),
                 ]
                 .iter()
@@ -1373,7 +1373,7 @@ impl App {
                     ui,
                     &mut menu,
                     t("Otevřít klávesou", "Open with a key"),
-                    t("Zobrazí QUANT odkudkoli.", "Open QUANT from anywhere."),
+                    t("Zobrazí OneApps odkudkoli.", "Open OneApps from anywhere."),
                     true,
                 ) {
                     c.keys[3] = if menu {
@@ -1548,7 +1548,7 @@ impl App {
             tr(en, "Spustit po startu Windows", "Start with Windows"),
             tr(
                 en,
-                "Spustí QUANT na pozadí a připraví zkratky.",
+                "Spustí OneApps na pozadí a připraví zkratky.",
                 "Run in the tray and enable shortcuts.",
             ),
             true,
@@ -1558,7 +1558,7 @@ impl App {
                 r#""{}" --autostart"#,
                 std::env::current_exe().unwrap().display()
             );
-            if let Err(e) = system::set_autostart("QUANT", self.auto.then_some(command.as_str())) {
+            if let Err(e) = system::set_autostart("OneApps", self.auto.then_some(command.as_str())) {
                 self.notice = e;
                 self.auto = !self.auto;
             }
@@ -1615,7 +1615,7 @@ impl App {
             t("Klipy po spuštění", "Auto-start clips"),
             t(
                 "Po spuštění stačí stisknout zkratku pro uložení.",
-                "Start buffering clips when QUANT opens.",
+                "Start buffering clips when OneApps opens.",
             ),
             true,
         );
@@ -1675,7 +1675,7 @@ impl App {
         );
         let (_, r) = row(
             ui,
-            concat!("QUANT ", env!("CARGO_PKG_VERSION")),
+            concat!("OneApps ", env!("CARGO_PKG_VERSION")),
             "",
             144.,
             true,
@@ -1691,7 +1691,7 @@ impl App {
         ui.add_space(10.);
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new(concat!("QUANT ", env!("CARGO_PKG_VERSION")))
+                RichText::new(concat!("OneApps ", env!("CARGO_PKG_VERSION")))
                     .size(12.)
                     .color(MUTED),
             );

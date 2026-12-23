@@ -1888,7 +1888,7 @@ impl App {
                 let mut error = String::new();
                 for source in sources {
                     if kind == "voicesplit" {
-                        return match quant::workshop::separate(
+                        return match oneapps::workshop::separate(
                             Path::new(&source), &output, &dir().join("Models"), option == "three", cancel,
                         ) {
                             Ok(files)=>(files,String::new()),

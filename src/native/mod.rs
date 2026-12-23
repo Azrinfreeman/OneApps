@@ -479,12 +479,12 @@ impl Clip {
         let dir = &dir.join("Clips");
         fs::create_dir_all(dir).map_err(err)?;
         let tmp = tempfile::Builder::new()
-            .prefix(".quant-")
+            .prefix(".oneapps-")
             .tempdir_in(dir)
             .map_err(err)?;
         let first = self.frames.first().ok_or("warming")?;
         let start = first.ms;
-        let target = tmp.path().join(format!("QUANT Clip {name}.mp4"));
+        let target = tmp.path().join(format!("OneApps Clip {name}.mp4"));
         let sound = cfg.system || cfg.mic;
         let mut sink = Sink::create(&target, cfg, self.size, self.hevc, first, sound)?;
         let audio = if sound {
@@ -508,7 +508,7 @@ impl Clip {
             sink.audio(block)?;
         }
         sink.finish(self.end)?;
-        quant::engine::publish(&target, dir)
+        oneapps::engine::publish(&target, dir)
     }
 }
 
@@ -529,7 +529,7 @@ impl Recorder {
         let (tx, rx) = mpsc::channel::<Rec>();
         let app = if cfg.name_app { front_app() } else { String::new() };
         let done = thread::spawn(move || {
-            let name = format!("QUANT Recording {app}{}", stamp());
+            let name = format!("OneApps Recording {app}{}", stamp());
             let folder = folder.join("Recordings");
             let target = (1..)
                 .map(|i| {
@@ -879,7 +879,7 @@ pub(super) fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use quant::engine::tool;
+    use oneapps::engine::tool;
     use std::process::Command;
     #[test]
     fn frame_clock_ignores_jitter_and_skips_missed_slots() {
@@ -1009,11 +1009,11 @@ mod tests {
                     &format!("{encoder} {full} {sound}"),
                 )
                 .unwrap();
-            // Windows decodes 4:4:4 only as HEVC, which QUANT uses for it.
+            // Windows decodes 4:4:4 only as HEVC, which OneApps uses for it.
             if !e.hevc || full {
                 crate::media::check_clip_frame(&out);
             }
-            let probe = quant::engine::hidden(Command::new(tool("ffprobe.exe")))
+            let probe = oneapps::engine::hidden(Command::new(tool("ffprobe.exe")))
                 .args([
                     "-v",
                     "error",
@@ -1045,7 +1045,7 @@ mod tests {
             }
             // The synthetic source is RGB 51, 128 and a moving blue. A wrong
             // matrix or range shifts red and green.
-            let pixel = quant::engine::hidden(Command::new(tool("ffmpeg.exe")))
+            let pixel = oneapps::engine::hidden(Command::new(tool("ffmpeg.exe")))
                 .args(["-v", "error", "-i"])
                 .arg(&out)
                 .args(["-frames:v", "1", "-vf", "crop=2:2:320:180", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
@@ -1056,7 +1056,7 @@ mod tests {
                 pixel[0].abs_diff(51) <= 4 && pixel[1].abs_diff(128) <= 4,
                 "{encoder} {full} {pixel:?}"
             );
-            let check = quant::engine::hidden(Command::new(tool("ffmpeg.exe")))
+            let check = oneapps::engine::hidden(Command::new(tool("ffmpeg.exe")))
                 .args(["-v", "error", "-xerror", "-i"])
                 .arg(&out)
                 .args(["-f", "null", "-"])
@@ -1091,7 +1091,7 @@ mod tests {
         recorder.tx.send(Rec::End(2200)).unwrap();
         drop(recorder.tx);
         let path = recorder.done.join().unwrap().unwrap();
-        let probe = quant::engine::hidden(Command::new(tool("ffprobe.exe")))
+        let probe = oneapps::engine::hidden(Command::new(tool("ffprobe.exe")))
             .args(["-v", "error", "-show_entries", "stream=duration,nb_frames", "-of", "json"])
             .arg(path)
             .output()
@@ -1176,7 +1176,7 @@ mod tests {
         let mut e = Encoder::open(
             &Options {
                 encoder: "nvenc".into(),
-                preset: std::env::var("QUANT_TEST_PRESET").unwrap_or("balanced".into()),
+                preset: std::env::var("ONEAPPS_TEST_PRESET").unwrap_or("balanced".into()),
                 height: 1080,
                 fps: 60,
                 bitrate: 12,

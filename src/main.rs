@@ -31,7 +31,7 @@ mod voice;
 mod welcome;
 use eframe::egui::*;
 use global_hotkey::{GlobalHotKeyEvent, GlobalHotKeyManager, hotkey::HotKey};
-use quant::{
+use oneapps::{
     engine::{self, Result, err},
     system,
 };
@@ -143,7 +143,7 @@ fn user_folder(desktop: bool) -> PathBuf {
     })
 }
 fn dir() -> PathBuf {
-    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("QUANT")
+    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("OneApps")
 }
 fn write(name: &str, value: &impl Serialize) -> Result<()> {
     write_to(&dir(), name, value)
@@ -282,7 +282,7 @@ fn tray(a: &AppHandle, en: bool) -> Result<tray_icon::TrayIcon> {
     }));
     let icon = logo();
     TrayIconBuilder::new()
-        .with_tooltip("QUANT")
+        .with_tooltip("OneApps")
         .with_menu(Box::new(menu))
         .with_menu_on_left_click(false)
         .with_icon(tray_icon::Icon::from_rgba(icon.rgba, icon.width, icon.height).map_err(err)?)
@@ -332,7 +332,7 @@ struct Prefs {
     limit: limiter::Settings,
     look: look::Settings,
     shot: shot::Settings,
-    /// The version that last ran, to say once that QUANT was updated.
+    /// The version that last ran, to say once that OneApps was updated.
     seen: String,
 }
 impl Default for Prefs {
@@ -345,7 +345,7 @@ impl Default for Prefs {
             .ok()
             .and_then(|b| serde_json::from_slice::<PathBuf>(&b).ok())
             .filter(|p| p.is_absolute() && p.is_dir())
-            .unwrap_or_else(|| user_folder(false).join("QUANT"));
+            .unwrap_or_else(|| user_folder(false).join("OneApps"));
         Self {
             en: false,
             compact: true,
@@ -813,23 +813,23 @@ impl eframe::App for App {
 fn autostart_launch() -> bool {
     std::env::args_os().any(|a| a == "--autostart")
 }
-// Windows starts QUANT with a visible welcome window unless it was turned off.
+// Windows starts OneApps with a visible welcome window unless it was turned off.
 fn hello_launch(p: &Prefs) -> bool {
     autostart_launch() && p.greeting && !std::env::args_os().any(|a| a == "--updated")
 }
 // An older copy, such as a portable or build folder, may own the startup
-// entry. The installed QUANT takes it over so Windows starts the current version.
+// entry. The installed OneApps takes it over so Windows starts the current version.
 fn claim_autostart() -> bool {
-    let Some(command) = system::autostart("QUANT") else {
+    let Some(command) = system::autostart("OneApps") else {
         return false;
     };
     let (Ok(exe), Some(local)) = (std::env::current_exe(), std::env::var_os("LOCALAPPDATA")) else {
         return true;
     };
-    let installed = PathBuf::from(local).join(r"Programs\QUANT\QUANT.exe");
+    let installed = PathBuf::from(local).join(r"Programs\OneApps\OneApps.exe");
     let own = exe.to_string_lossy().to_lowercase();
     if own == installed.to_string_lossy().to_lowercase() && !command.to_lowercase().contains(&own) {
-        let _ = system::set_autostart("QUANT", Some(&format!(r#""{}" --autostart"#, exe.display())));
+        let _ = system::set_autostart("OneApps", Some(&format!(r#""{}" --autostart"#, exe.display())));
     }
     true
 }
@@ -884,7 +884,7 @@ fn main() -> eframe::Result {
     if std::env::args_os().any(|a| a == "--check-package") {
         std::process::exit(if check_bundle() { 0 } else { 2 });
     }
-    let title = "QUANT";
+    let title = "OneApps";
     let wide: Vec<_> = title.encode_utf16().chain([0]).collect();
     unsafe {
         let mut h = FindWindowW(std::ptr::null(), wide.as_ptr());

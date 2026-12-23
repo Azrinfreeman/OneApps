@@ -326,11 +326,11 @@ fn run(live: Arc<Mutex<Live>>, app: AppHandle) {
             } else if v.saving > 0 {
                 tr(flags & 16 != 0, "Ukládám klip", "Saving clip").to_owned()
             } else if v.replay {
-                format!("QUANT    ·    {} s", v.buffered)
+                format!("OneApps    ·    {} s", v.buffered)
             } else if !l.track.is_empty() {
                 l.track.clone()
             } else {
-                "QUANT Island".to_owned()
+                "OneApps Island".to_owned()
             };
             let stats = l
                 .history
@@ -781,7 +781,7 @@ impl Panel {
         let t = |a, b| tr(en, a, b);
         let l = self.live.lock().unwrap();
         let title = if l.track.is_empty() {
-            "QUANT Island"
+            "OneApps Island"
         } else {
             &l.track
         };
@@ -1149,7 +1149,7 @@ mod tests {
                     kind as i32,
                     false,
                     drag,
-                    "QUANT Island",
+                    "OneApps Island",
                     "CPU 18%     GPU 32%     RAM 46%     52 °C",
                     4,
                 );

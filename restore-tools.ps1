@@ -11,8 +11,11 @@ $stage = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString
 try {
     $zip = $null
     if ($Installed) {
-        $source = Join-Path $env:LOCALAPPDATA 'Programs\QUANT\tools'
-        if (!(Test-Path -LiteralPath $source -PathType Container)) {throw 'Install QUANT from the official release first.'}
+        $source = Join-Path $env:LOCALAPPDATA 'Programs\OneApps\tools'
+        if (!(Test-Path -LiteralPath $source -PathType Container)) {
+            $source = Join-Path $env:LOCALAPPDATA 'Programs\QUANT\tools'
+        }
+        if (!(Test-Path -LiteralPath $source -PathType Container)) {throw 'Install OneApps (or upstream QUANT) from a release first.'}
     } else {
         $zip = [System.IO.Compression.ZipFile]::OpenRead((Get-Item -LiteralPath $Archive).FullName)
     }
@@ -25,7 +28,8 @@ try {
             if ($Installed) {
                 [System.IO.File]::Copy((Join-Path $source $name),$target)
             } else {
-                $entry = $zip.GetEntry("QUANT/tools/$name")
+                $entry = $zip.GetEntry("OneApps/tools/$name")
+                if (!$entry) { $entry = $zip.GetEntry("QUANT/tools/$name") }
                 if (!$entry -or $entry.Length -gt 200MB) {throw "Missing or invalid $name"}
                 [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry,$target)
             }
@@ -45,7 +49,7 @@ try {
         $dest = Join-Path $root $item.Name
         if (!(Test-Path -LiteralPath $dest)) { [System.IO.File]::Copy($item.FullName,$dest) }
     }
-    Write-Output 'QUANT tools verified.'
+    Write-Output 'OneApps tools verified.'
 } finally {
     foreach ($item in Get-ChildItem -LiteralPath $stage -File) { Remove-Item -LiteralPath $item.FullName }
     [System.IO.Directory]::Delete($stage)

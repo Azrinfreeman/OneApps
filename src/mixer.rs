@@ -695,7 +695,7 @@ impl Plan {
             return None;
         }
         let mut p = self.target(db.min(self.before.max))?;
-        // QUANT adds what Windows cannot reach, so the total matches the request.
+        // OneApps adds what Windows cannot reach, so the total matches the request.
         p.extra = if db > self.before.max {
             db - p.gain()
         } else {
@@ -1204,7 +1204,7 @@ impl App {
             if volume_row(
                 ui,
                 "record-gain",
-                t("Jen záznamy QUANT", "QUANT recordings only"),
+                t("Jen záznamy OneApps", "OneApps recordings only"),
                 &mut gain,
                 Scale::Boost(true),
                 None,
@@ -1272,7 +1272,7 @@ impl App {
             controls::hint(
                 ui,
                 t(
-                    "Bílá čárka značí 100 %. Dvojklik vrátí 100 %. Nad limit QUANT přimíchá zvuk aktivního procesu a jeho podprocesů. Může vzniknout krátká ozvěna. Ztlumení nebo změna výstupu zesílení vypne.",
+                    "Bílá čárka značí 100 %. Dvojklik vrátí 100 %. Nad limit OneApps přimíchá zvuk aktivního procesu a jeho podprocesů. Může vzniknout krátká ozvěna. Ztlumení nebo změna výstupu zesílení vypne.",
                     "The white mark is 100%. Double-click to reset. Boost adds audio from the active process and its children and may cause a short echo. Muting or switching outputs stops it.",
                 ),
             );
@@ -1436,7 +1436,7 @@ impl Playback {
                 ui.colored_label(
                     GOLD,
                     format!(
-                        "QUANT +{} dB  ·  {}",
+                        "OneApps +{} dB  ·  {}",
                         db_text(extra),
                         t("Začni potichu", "Start at low volume")
                     ),
@@ -1816,14 +1816,14 @@ fn boost_ui(
         ),
         Some(p) if p.extra > 0. => (
             format!(
-                "Windows  {} dB   +   QUANT  {} dB",
+                "Windows  {} dB   +   OneApps  {} dB",
                 db_text(p.gain()),
                 db_text(p.extra)
             ),
             DIGITAL,
         ),
         Some(p) if current.extra > 0. => (
-            format!("Windows  {} dB   ·   QUANT  0 dB", db_text(p.gain())),
+            format!("Windows  {} dB   ·   OneApps  0 dB", db_text(p.gain())),
             green(),
         ),
         Some(p)
@@ -1842,7 +1842,7 @@ fn boost_ui(
         }
         _ => (
             format!(
-                "Windows  {} dB   ·   QUANT  {} dB",
+                "Windows  {} dB   ·   OneApps  {} dB",
                 db_text(b.max),
                 db_text(MAX_DB)
             ),
@@ -1855,9 +1855,9 @@ fn boost_ui(
             .color(color),
     );
     if plan.is_some_and(|p| p.extra > 0.) {
-        ui.label(RichText::new(t("Nad limit jen pro odposlech a záznamy QUANT. Vysoké hodnoty zkreslují zvuk.","Extra gain only affects QUANT monitoring and recordings. High values distort audio.")).color(GOLD).font(font(if small{12.}else{13.},false)));
+        ui.label(RichText::new(t("Nad limit jen pro odposlech a záznamy OneApps. Vysoké hodnoty zkreslují zvuk.","Extra gain only affects OneApps monitoring and recordings. High values distort audio.")).color(GOLD).font(font(if small{12.}else{13.},false)));
     } else if plan.is_some() && current.extra == 0. && draft.is_none() {
-        ui.label(RichText::new(t("Vyšší číslo napiš do pole. Nad limit Windows platí jen v QUANT.","Type a higher value in the box. Boost above the Windows limit only applies in QUANT.")).color(MUTED).font(font(if small{12.}else{13.},false)));
+        ui.label(RichText::new(t("Vyšší číslo napiš do pole. Nad limit Windows platí jen v OneApps.","Type a higher value in the box. Boost above the Windows limit only applies in OneApps.")).color(MUTED).font(font(if small{12.}else{13.},false)));
     }
     if can_apply && clicked { plan } else { None }
 }

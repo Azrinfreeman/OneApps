@@ -585,6 +585,7 @@ fn leftovers(app: &Program, apps: &[Program]) -> Vec<PathBuf> {
             "programs",
             "temp",
             "common files",
+            "oneapps",
             "quant",
             "users",
             "system",
@@ -2025,7 +2026,7 @@ fn map_navigation_without_window() {
 }
 #[test]
 fn inventory_read_only() {
-    if std::env::var_os("QUANT_TEST_INVENTORY").is_none() {
+    if std::env::var_os("ONEAPPS_TEST_INVENTORY").is_none() {
         return;
     }
     let programs = installed();
@@ -2054,7 +2055,7 @@ fn no_entry_limit() {
 }
 #[test]
 fn actual_volume_metadata() {
-    if std::env::var_os("QUANT_TEST_VOLUME").is_none() {
+    if std::env::var_os("ONEAPPS_TEST_VOLUME").is_none() {
         return;
     }
     let tree = Tree::scan(

@@ -72,7 +72,7 @@ impl Banner {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(draw),
                 hInstance: GetModuleHandleW(null()),
-                lpszClassName: windows_sys::w!("QUANTBanner"),
+                lpszClassName: windows_sys::w!("OneAppsBanner"),
                 ..Default::default()
             };
             RegisterClassW(&class);

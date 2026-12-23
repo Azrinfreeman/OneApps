@@ -64,7 +64,7 @@ impl Hud {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(paint),
                 hInstance: GetModuleHandleW(null()),
-                lpszClassName: windows_sys::w!("QUANTPointHint"),
+                lpszClassName: windows_sys::w!("OneAppsPointHint"),
                 ..Default::default()
             };
             RegisterClassW(&class);

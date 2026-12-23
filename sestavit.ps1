@@ -37,10 +37,10 @@ try {
     } else {
         cargo build --release --locked
         if ($LASTEXITCODE -ne 0) { throw 'Sestaveni selhalo.' }
-        if (Get-Process -Name QUANT -ErrorAction SilentlyContinue | Where-Object Path -eq "$PSScriptRoot\QUANT.exe") {
-            throw 'Ukonci QUANT pres ikonu vedle hodin a spust skript znovu.'
+        if (Get-Process -Name OneApps -ErrorAction SilentlyContinue | Where-Object Path -eq "$PSScriptRoot\OneApps.exe") {
+            throw 'Ukonci OneApps pres ikonu vedle hodin a spust skript znovu.'
         }
-        Copy-Item 'target\release\QUANT.exe' 'QUANT.exe' -Force
+        Copy-Item 'target\release\OneApps.exe' 'OneApps.exe' -Force
     }
 } finally {
     $env:CARGO_ENCODED_RUSTFLAGS = $previousFlags

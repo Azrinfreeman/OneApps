@@ -1,7 +1,7 @@
 /target/
 /dist/
 /gen/
-/GitHub-QUANT.cmd
+/GitHub-OneApps.cmd
 /tools/*
 !/tools/*-LICENSE.txt
 *.exe

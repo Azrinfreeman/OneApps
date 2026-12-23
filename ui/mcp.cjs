@@ -1,5 +1,5 @@
 'use strict';
-// QUANT stdio server. No network listener and no arbitrary command execution.
+// OneApps stdio server. No network listener and no arbitrary command execution.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const catalog=require('./en.json').filter(t=>!t.disabled);
 const folder=process.argv[2] ? fs.realpathSync(process.argv[2]) : null;
@@ -7,11 +7,11 @@ const tools=[];
 function tool(name,description,properties={},required=[]){
   tools.push({name,description,inputSchema:{type:'object',properties,required,additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}});
 }
-tool('quant_search','Find QUANT tools by name, category or keyword.',{query:{type:'string'}});
-tool('quant_color','Convert a hex color to RGB and recommend black or white text.',{hex:{type:'string'}},['hex']);
+tool('oneapps_search','Find OneApps tools by name, category or keyword.',{query:{type:'string'}});
+tool('oneapps_color','Convert a hex color to RGB and recommend black or white text.',{hex:{type:'string'}},['hex']);
 if(folder){
-  tool('quant_files','List up to 200 regular files in the configured folder.');
-  tool('quant_inspect','Get size, SHA-256 and modification time for one file up to 512 MiB.',{name:{type:'string'}},['name']);
+  tool('oneapps_files','List up to 200 regular files in the configured folder.');
+  tool('oneapps_inspect','Get size, SHA-256 and modification time for one file up to 512 MiB.',{name:{type:'string'}},['name']);
 }
 function regular(name){
   if(!name||/[\\/:*?"<>|\x00-\x1f]|[. ]$/.test(name)||/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(name))return false;
@@ -21,19 +21,19 @@ function regular(name){
 }
 function call(name,args){
   switch(name){
-    case 'quant_search': {
+    case 'oneapps_search': {
       const q=(args.query||'').trim().toLowerCase().split(/\s+/);
       return catalog.filter(t=>q.every(w=>[t.title,t.sub,t.tags,t.category].join(' ').toLowerCase().includes(w)))
         .map(({title,sub,category})=>({title,description:sub,category}));
     }
-    case 'quant_color': {
+    case 'oneapps_color': {
       if(!/^#?[a-f0-9]{6}$/i.test(args.hex))throw Error();
       const values=args.hex.replace('#','').match(/../g).map(s=>parseInt(s,16));
       const [r,g,b]=values.map(x=>x/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
       return {rgb:values,text:0.2126*r+0.7152*g+0.0722*b>0.179?'black':'white'};
     }
-    case 'quant_files':return fs.readdirSync(folder).filter(n=>{try{return regular(n)}catch{return false}}).slice(0,200);
-    case 'quant_inspect': {
+    case 'oneapps_files':return fs.readdirSync(folder).filter(n=>{try{return regular(n)}catch{return false}}).slice(0,200);
+    case 'oneapps_inspect': {
       if(!regular(args.name))throw Error();
       const fd=fs.openSync(path.join(folder,args.name),'r');
       try{
@@ -65,7 +65,7 @@ require('node:readline').createInterface({input:process.stdin,crlfDelay:Infinity
   if(method==='initialize'){
     ready=true;
     return ok({protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],
-      capabilities:{tools:{}},serverInfo:{name:'quant',version:'1.9.0'}});
+      capabilities:{tools:{}},serverInfo:{name:'oneapps',version:'1.9.0'}});
   }
   if(!ready)return fail(-32600,'Initialize first');
   if(method==='tools/list')return ok({tools});

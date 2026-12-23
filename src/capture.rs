@@ -3,7 +3,7 @@ mod native;
 use super::AppHandle;
 use super::cues::{self, Cue};
 use global_hotkey::{HotKeyState as ShortcutState, hotkey::HotKey as Shortcut};
-use quant::engine::{Result, err};
+use oneapps::engine::{Result, err};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::VecDeque,
@@ -54,7 +54,7 @@ pub struct Options {
     /// Recordings in 4:4:4: colour for every pixel, like the screen. Needs NVENC.
     pub full_color: bool,
     pub constant_fps: bool,
-    pub exclude_quant: bool,
+    pub exclude_oneapps: bool,
     pub format: String,
     pub monitor: u32,
     pub window: usize,
@@ -70,7 +70,7 @@ pub struct Options {
     pub audio_rate: u16,
     pub hide: bool,
     pub sounds: bool,
-    // Recording, replay, save clip, open QUANT, screenshot. Older settings have fewer.
+    // Recording, replay, save clip, open OneApps, screenshot. Older settings have fewer.
     #[serde(deserialize_with = "saved_keys")]
     pub keys: [String; KEYS],
 }
@@ -106,7 +106,7 @@ impl Default for Options {
             clip_preset: "balanced".into(),
             full_color: false,
             constant_fps: false,
-            exclude_quant: true,
+            exclude_oneapps: true,
             format: "mp4".into(),
             monitor: 0,
             window: 0,
@@ -428,11 +428,11 @@ fn change_profile(active: &Options, current: &Options, next: Profile) -> bool {
         || active.full_color != next.full_color
 }
 
-// Scoped to the live monitor session. A window source already excludes QUANT.
+// Scoped to the live monitor session. A window source already excludes OneApps.
 struct ExcludedWindow(isize);
 impl ExcludedWindow {
     fn apply(hwnd: isize, cfg: &Options) -> Result<Option<Self>> {
-        if cfg.window != 0 || !cfg.exclude_quant || hwnd == 0 {
+        if cfg.window != 0 || !cfg.exclude_oneapps || hwnd == 0 {
             return Ok(None);
         }
         unsafe {
@@ -543,7 +543,7 @@ fn image_path(pid: u32) -> Option<String> {
     }
 }
 /// "Game " for the app in front, ready to go into a file name. Empty for the
-/// desktop and for QUANT itself.
+/// desktop and for OneApps itself.
 fn front_app() -> String {
     let pid = owner(unsafe { GetForegroundWindow() } as usize);
     if pid == 0 || pid == std::process::id() {
@@ -1247,7 +1247,7 @@ fn mouse_hook(app: &AppHandle) {
         while GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {}
     });
 }
-// Only consume side buttons during explicit rebinding in QUANT.
+// Only consume side buttons during explicit rebinding in OneApps.
 thread_local! { static LAST_WHEEL: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) }; }
 unsafe extern "system" fn on_mouse(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     unsafe {
@@ -1518,7 +1518,7 @@ mod tests {
     use super::*;
     use std::process::Command;
     fn probe(path: &Path) -> serde_json::Value {
-        let p = quant::engine::hidden(Command::new(quant::engine::tool("ffprobe.exe")))
+        let p = oneapps::engine::hidden(Command::new(oneapps::engine::tool("ffprobe.exe")))
             .args([
                 "-v",
                 "error",
@@ -1533,7 +1533,7 @@ mod tests {
         serde_json::from_slice(&p.stdout).unwrap()
     }
     fn decodes(path: &Path) {
-        let verify = quant::engine::hidden(Command::new(quant::engine::tool("ffmpeg.exe")))
+        let verify = oneapps::engine::hidden(Command::new(oneapps::engine::tool("ffmpeg.exe")))
             .args(["-v", "error", "-xerror", "-i"])
             .arg(path)
             .args(["-f", "null", "-"])
@@ -1611,7 +1611,7 @@ mod tests {
                 println!("{enc} {v}");
                 let name = f.file_name().unwrap().to_string_lossy().into_owned();
                 assert!(
-                    name.starts_with("QUANT ") && name.ends_with(".mp4"),
+                    name.starts_with("OneApps ") && name.ends_with(".mp4"),
                     "{name}"
                 );
                 let seconds: f64 = v["format"]["duration"].as_str().unwrap().parse().unwrap();
@@ -1814,7 +1814,7 @@ mod tests {
     #[test]
     fn capture_settings_upgrade() {
         let mut cfg: Options = serde_json::from_str(r#"{"hide":true}"#).unwrap();
-        assert!(cfg.hide && cfg.exclude_quant && !cfg.constant_fps);
+        assert!(cfg.hide && cfg.exclude_oneapps && !cfg.constant_fps);
         let mut light: Options = serde_json::from_str(
             r#"{"preset":"fast","fullColor":true,"height":720,"fps":30}"#,
         )
@@ -1837,7 +1837,7 @@ mod tests {
         cfg.constant_fps = true;
         assert!(!restart_needed(&old, &cfg, false));
         assert!(restart_needed(&old, &cfg, true));
-        cfg.exclude_quant = false;
+        cfg.exclude_oneapps = false;
         assert!(restart_needed(&old, &cfg, false));
         let saved = serde_json::to_string(&cfg).unwrap();
         assert_eq!(cfg, serde_json::from_str(&saved).unwrap());
@@ -1878,7 +1878,7 @@ mod tests {
             cfg.window = 1;
             assert!(ExcludedWindow::apply(hwnd as isize, &cfg).unwrap().is_none());
             cfg.window = 0;
-            cfg.exclude_quant = false;
+            cfg.exclude_oneapps = false;
             assert!(ExcludedWindow::apply(hwnd as isize, &cfg).unwrap().is_none());
             DestroyWindow(hwnd);
         }

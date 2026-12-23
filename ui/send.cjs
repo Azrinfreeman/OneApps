@@ -1,4 +1,4 @@
-// An open stdin belongs to the QUANT process. Never outlive the sender.
+// An open stdin belongs to the OneApps process. Never outlive the sender.
 const fs = require('node:fs');
 const http = require('node:http');
 const https = require('node:https');

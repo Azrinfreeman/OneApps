@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="__LANG__"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QUANT</title>
+<title>OneApps</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:680px;background:#0d0d11;color:white;font:16px system-ui;padding:20px}
 header,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}b{color:#61e5b2}h1{font-size:24px;margin-top:30px}
@@ -24,7 +24,7 @@ body:has(#deck:not([hidden])){background:radial-gradient(ellipse at 30% 0%,#1527
 #feedback{color:#78edc0;text-align:center;padding:12px}
 @media(prefers-reduced-motion:reduce){#keys button{transition:none}}
 </style>
-<header><strong>✥ &nbsp;QUANT</strong><button id="end"></button></header>
+<header><strong>✥ &nbsp;OneApps</strong><button id="end"></button></header>
 <h1 id="title"></h1><p id="status"></p><b id="code"></b><main hidden id="main">
 <section id="touchpad"><div id="pad">Touchpad</div><div class="row"><button data-k="left">L</button><button data-k="up">↑</button><button data-k="down">↓</button><button data-k="right">R</button></div>
 <div class="row"><button data-k="prev">⏮</button><button data-k="play">⏯</button><button data-k="next">⏭</button><button data-k="less">−</button><button data-k="more">+</button></div>
@@ -39,18 +39,18 @@ body:has(#deck:not([hidden])){background:radial-gradient(ellipse at 30% 0%,#1527
 'use strict';
 const api='__API__',mode='__MODE__', el=id=>document.getElementById(id), t=(cs,en)=>document.documentElement.lang==='en'?en:cs;
 const statusLine=s=>el('status').textContent=s;
-el('title').textContent=({deck:'QUANT Deck',portal:'QUANT Portal',speaker:'Wi-Fi Speaker',touchpad:'Remote Touchpad',clipboard:'Universal Clipboard',second:'Virtual Display',wificam:'Virtual Camera',wifimic:'Virtual Microphone'})[mode];
+el('title').textContent=({deck:'OneApps Deck',portal:'OneApps Portal',speaker:'Wi-Fi Speaker',touchpad:'Remote Touchpad',clipboard:'Universal Clipboard',second:'Virtual Display',wificam:'Virtual Camera',wifimic:'Virtual Microphone'})[mode];
 el('end').textContent=t('Odpojit','Disconnect');
 const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let alive=true,stream,audio,processor,front=false,live=false,seqMedia=0,resolution=960;
 let browser='';
 if(location.pathname.startsWith('/open/'))try{
- browser=localStorage.getItem('quant-device')||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- localStorage.setItem('quant-device',browser);
+ browser=localStorage.getItem('oneapps-device')||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ localStorage.setItem('oneapps-device',browser);
 }catch{}
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function request(action,body,extra={}){
-  const res=await fetch(api+action,{method:'POST',headers:{'X-QUANT':id,...extra},body,cache:'no-store'});
+  const res=await fetch(api+action,{method:'POST',headers:{'X-OneApps':id,...extra},body,cache:'no-store'});
   if(!res.ok)throw Error(res.status);return res
 }
 function halt(){
@@ -63,10 +63,10 @@ function halt(){
 function end(){
   if(!alive)return;
   alive=false;halt();el('main').hidden=true;el('end').disabled=true;el('code').textContent='';
-  el('text').value='';el('display').removeAttribute('src');statusLine(location.pathname.startsWith('/open/')?t('Odpojeno. Spusť párování v QUANT a obnov stránku.','Disconnected. Start pairing in QUANT and reload.'):t('Odpojeno. Vytvoř nový QR kód v QUANT.','Disconnected. Create a new code in QUANT.'));
+  el('text').value='';el('display').removeAttribute('src');statusLine(location.pathname.startsWith('/open/')?t('Odpojeno. Spusť párování v OneApps a obnov stránku.','Disconnected. Start pairing in OneApps and reload.'):t('Odpojeno. Vytvoř nový QR kód v OneApps.','Disconnected. Create a new code in OneApps.'));
 }
 el('end').onclick=()=>{request('bye').catch(()=>{});end()};
-addEventListener('pagehide',()=>{if(alive)fetch(api+'bye',{method:'POST',headers:{'X-QUANT':id},keepalive:true}).catch(()=>{});end()});
+addEventListener('pagehide',()=>{if(alive)fetch(api+'bye',{method:'POST',headers:{'X-OneApps':id},keepalive:true}).catch(()=>{});end()});
 async function connect(){
   while(alive){
     const result=await (await request('pair',undefined,{'X-Device':browser})).text();
@@ -81,7 +81,7 @@ async function connect(){
   if(mode==='portal'){
     const path=await (await request('get')).text();
     if(!path.startsWith(api+'p/'))throw Error();
-    if(reusable)try{sessionStorage.setItem('quant-entry',JSON.stringify({path,entry:location.pathname}))}catch{}
+    if(reusable)try{sessionStorage.setItem('oneapps-entry',JSON.stringify({path,entry:location.pathname}))}catch{}
     alive=false;location.replace(path);return
   }
   const timer=setInterval(()=>{if(!alive)return clearInterval(timer);request('ping').catch(end)},3500);
@@ -180,10 +180,10 @@ const cam=mode==='wificam',video=el('camera');
 el('quality').hidden=video.hidden=el('flip').hidden=!cam;
 const reusable=location.pathname.startsWith('/open/');
 function rememberCamera(){
- if(cam&&reusable)try{localStorage.setItem('quant-camera',JSON.stringify({front,resolution}))}catch{}
+ if(cam&&reusable)try{localStorage.setItem('oneapps-camera',JSON.stringify({front,resolution}))}catch{}
 }
 if(cam&&reusable)try{
- const prefs=JSON.parse(localStorage.getItem('quant-camera')||'{}');
+ const prefs=JSON.parse(localStorage.getItem('oneapps-camera')||'{}');
  if([640,960,1280].includes(prefs.resolution))resolution=prefs.resolution;
  front=prefs.front===true;
  for(const x of document.querySelectorAll('[data-size]'))x.classList.toggle('primary',Number(x.dataset.size)===resolution);

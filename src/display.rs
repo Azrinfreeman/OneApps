@@ -1,6 +1,6 @@
 // Monitor colour like the NVIDIA Control Panel. Brightness, contrast and gamma
 // per channel go through the GDI gamma ramp, digital vibrance through NVAPI.
-// QUANT applies the saved colour at start and restores it whenever a game,
+// OneApps applies the saved colour at start and restores it whenever a game,
 // a mode change or the lock screen resets the ramp.
 use super::*;
 use controls::{hint, number, place, tabs};
@@ -307,7 +307,7 @@ mod mag {
     pub static OWNER: Mutex<Option<String>> = Mutex::new(None);
     type Reply = std::sync::mpsc::Sender<Option<[f32; 25]>>;
     // The API only answers the thread that initialised it, and the effect ends
-    // with that thread, so one thread owns it for the life of QUANT.
+    // with that thread, so one thread owns it for the life of OneApps.
     fn call(set: Option<[f32; 25]>) -> Option<[f32; 25]> {
         static WORKER: std::sync::OnceLock<
             Mutex<std::sync::mpsc::Sender<(Option<[f32; 25]>, Reply)>>,
@@ -502,7 +502,7 @@ mod nv {
     }
 }
 
-// Colours QUANT keeps applied, shared with the watcher thread.
+// Colours OneApps keeps applied, shared with the watcher thread.
 static ACTIVE: Mutex<BTreeMap<String, Color>> = Mutex::new(BTreeMap::new());
 /// Applies the saved colours and keeps them: a game or the lock screen may
 /// reset the ramp, so check every few seconds and restore it.

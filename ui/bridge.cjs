@@ -14,7 +14,7 @@ function publish(image){
   if(++frames && now-since>=1000){fps=Math.round(1000*frames/(now-since));frames=0;since=now}
   for(const res of watchers){
     if(res.writableNeedDrain||res.destroyed)continue;
-    res.write('--quantframe\r\nContent-Type: image/jpeg\r\nContent-Length: '+image.length+'\r\n\r\n');
+    res.write('--oneappsframe\r\nContent-Type: image/jpeg\r\nContent-Length: '+image.length+'\r\n\r\n');
     res.write(image);res.write('\r\n');
   }
   if(process.stdout.writableLength<100000&&now-(receive.sent||0)>=30){
@@ -36,10 +36,10 @@ function portal(req,res){
   if(!approved||!config.portal||!/^http:\/\/127\.0\.0\.1:[0-9]+\/[a-f0-9]{32}\/$/.test(config.portal))return reply(res,403);
   const headers={};
   if(post){
-    if(req.headers.origin!==origin||req.headers['x-quant']!=='1'||!(/^(note|upload\/[^/?#]+)$/.test(suffix)))return reply(res,403);
+    if(req.headers.origin!==origin||req.headers['x-oneapps']!=='1'||!(/^(note|upload\/[^/?#]+)$/.test(suffix)))return reply(res,403);
     const len=Number(req.headers['content-length']);
     if(!Number.isSafeInteger(len)||len<0||len>2147483648)return reply(res,413);
-    headers['content-length']=len;headers['x-quant']='1';
+    headers['content-length']=len;headers['x-oneapps']='1';
   }else if(req.method!=='GET'||!/^($|files$|file\/[0-9]+$)/.test(suffix))return reply(res,404);
   if(/^\d+$/.test(req.headers['x-revision']))headers['x-revision']=req.headers['x-revision'];
   last=Date.now();
@@ -63,7 +63,7 @@ function receive(req,res){
   if(mode==='portal'&&req.url.startsWith(portalPath))return portal(req,res);
   if(!req.url.startsWith(route))return done(404);
   const action=req.url.slice(route.length);
-  const id=req.headers['x-quant'];
+  const id=req.headers['x-oneapps'];
   if(req.method!=='POST'||req.headers.origin!==origin||typeof id!=='string'||!/^[a-f0-9]{32}$/.test(id))return done(403);
   if(action==='pair'&&!client){
     client=id; code=String(crypto.randomInt(100000,1000000));
@@ -142,7 +142,7 @@ function start(){
     if(req.url===view+'/status')return reply(res,frame?200:204);
     if(req.url===view+'/stream'){
       if(watchers.size>=6)return reply(res,429);
-      res.writeHead(200,{'Content-Type':'multipart/x-mixed-replace; boundary=quantframe','Cache-Control':'no-store'});
+      res.writeHead(200,{'Content-Type':'multipart/x-mixed-replace; boundary=oneappsframe','Cache-Control':'no-store'});
       res.flushHeaders();
       watchers.add(res);res.on('close',()=>watchers.delete(res));return;
     }

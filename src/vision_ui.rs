@@ -475,7 +475,7 @@ impl Panel {
                 {
                     let folder = folder.join("Images");
                     let target = folder.join(format!(
-                        "QUANT OCR {}.png",
+                        "OneApps OCR {}.png",
                         chrono::Local::now().format("%Y-%m-%d %H-%M-%S-%f")
                     ));
                     self.message = match fs::create_dir_all(&folder)
@@ -537,7 +537,7 @@ impl Panel {
                 _ => 0,
             };
             if matches!(name, "area" | "region") {
-                let Some(path) = std::env::var_os("QUANT_OCR_FIXTURE") else {
+                let Some(path) = std::env::var_os("ONEAPPS_OCR_FIXTURE") else {
                     return;
                 };
                 let mut img = image::RgbImage::new(900, 510);

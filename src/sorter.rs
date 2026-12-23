@@ -260,7 +260,7 @@ fn scan(root: &Path, rules: &[Rule]) -> R<(Vec<Item>, usize)> {
         };
         if !component(&name)
             || name.eq_ignore_ascii_case("desktop.ini")
-            || name.eq_ignore_ascii_case("QUANT.exe")
+            || name.eq_ignore_ascii_case("OneApps.exe")
         {
             continue;
         }

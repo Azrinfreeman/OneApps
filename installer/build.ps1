@@ -2,12 +2,12 @@ param([Parameter(Mandatory)][string]$Archive, [string]$Wix='wix')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=(Resolve-Path -LiteralPath $Archive).Path
-$out=Join-Path (Split-Path $zip) 'QUANT-Setup.msi'
+$out=Join-Path (Split-Path $zip) 'OneApps-Setup.msi'
 if(Test-Path $out){throw 'Use an empty output directory.'}
-$temp=Join-Path ([IO.Path]::GetTempPath()) ("quant-msi-"+[guid]::NewGuid())
+$temp=Join-Path ([IO.Path]::GetTempPath()) ("oneapps-msi-"+[guid]::NewGuid())
 [IO.Compression.ZipFile]::ExtractToDirectory($zip,$temp)
-$root=Join-Path $temp 'QUANT'
-$version=(Get-Item "$root\QUANT.exe").VersionInfo.ProductVersion
+$root=Join-Path $temp 'OneApps'
+$version=(Get-Item "$root\OneApps.exe").VersionInfo.ProductVersion
 function Get-Components([string]$directory){
     foreach($file in (Get-ChildItem -LiteralPath $directory -File)){
         $name=[Security.SecurityElement]::Escape($file.Name)
@@ -17,12 +17,12 @@ function Get-Components([string]$directory){
 }
 $xml=@"
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="QUANT" Manufacturer="QUANT" Version="$version" UpgradeCode="2135F8EC-B198-4B9D-A34F-76F6BD3BF194" Scope="perUser">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of QUANT is already installed." />
+  <Package Name="OneApps" Manufacturer="OneApps" Version="$version" UpgradeCode="BC8806A4-2311-4C28-9607-332C3B873EC4" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of OneApps is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="Programs" Name="Programs">
-        <Directory Id="INSTALLDIR" Name="QUANT">
+        <Directory Id="INSTALLDIR" Name="OneApps">
           $(Get-Components $root)
           <Directory Id="TOOLS" Name="tools">
             $(Get-Components "$root\tools")
@@ -31,14 +31,14 @@ $xml=@"
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Component Id="StartLink" Guid="FCDF6A84-A6CC-4E60-8E52-38DAC359050F">
-        <Shortcut Id="QuantLink" Name="QUANT" Target="[INSTALLDIR]QUANT.exe" WorkingDirectory="INSTALLDIR" />
-        <RegistryValue Root="HKCU" Key="Software\QUANT" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+      <Component Id="StartLink" Guid="FA8C77FE-A7AB-4D9B-A639-EC7823D022E9">
+        <Shortcut Id="OneAppsLink" Name="OneApps" Target="[INSTALLDIR]OneApps.exe" WorkingDirectory="INSTALLDIR" />
+        <RegistryValue Root="HKCU" Key="Software\OneApps" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
       </Component>
     </StandardDirectory>
-    <CustomAction Id="LaunchQuant" Directory="INSTALLDIR" ExeCommand="&quot;[INSTALLDIR]QUANT.exe&quot; --updated" Execute="immediate" Return="asyncNoWait" />
+    <CustomAction Id="LaunchOneApps" Directory="INSTALLDIR" ExeCommand="&quot;[INSTALLDIR]OneApps.exe&quot; --updated" Execute="immediate" Return="asyncNoWait" />
     <InstallExecuteSequence>
-      <Custom Action="LaunchQuant" After="InstallFinalize" Condition="NOT (REMOVE~=&quot;ALL&quot;) AND NOT QUANT_NOLAUNCH" />
+      <Custom Action="LaunchOneApps" After="InstallFinalize" Condition="NOT (REMOVE~=&quot;ALL&quot;) AND NOT ONEAPPS_NOLAUNCH" />
     </InstallExecuteSequence>
     <Feature Id="Main"></Feature>
   </Package>
@@ -52,13 +52,13 @@ foreach($component in $doc.GetElementsByTagName('Component')){
     if($component.GetAttribute('Id') -ne 'StartLink'){
         $reg=$doc.CreateElement('RegistryValue',$ns)
         $reg.SetAttribute('Root','HKCU')
-        $reg.SetAttribute('Key','Software\QUANT\Files')
+        $reg.SetAttribute('Key','Software\OneApps\Files')
         $reg.SetAttribute('Name',$component.GetAttribute('Id'))
         $reg.SetAttribute('Type','integer')
         $reg.SetAttribute('Value','1')
         $reg.SetAttribute('KeyPath','yes')
         [void]$component.AppendChild($reg)
-        $component.SetAttribute('Guid',([guid]::new([System.Security.Cryptography.MD5]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('QUANT/'+$component.GetAttribute('Id'))))).ToString())
+        $component.SetAttribute('Guid',([guid]::new([System.Security.Cryptography.MD5]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('OneApps/'+$component.GetAttribute('Id'))))).ToString())
     }
     $ref=$doc.CreateElement('ComponentRef',$ns)
     $ref.SetAttribute('Id',$component.GetAttribute('Id'))
@@ -70,7 +70,7 @@ $doc.Save("$temp\Setup.wxs")
 if($LASTEXITCODE){throw 'MSI build failed'}
 Get-FileHash $out
 # Small web installer. Burn verifies the MSI against the hash embedded at build time.
-$setup=Join-Path (Split-Path $zip) 'QUANT-Setup.exe'
+$setup=Join-Path (Split-Path $zip) 'OneApps-Setup.exe'
 $icon=Join-Path (Split-Path $PSScriptRoot) 'icon.ico'
 & $Wix build "$PSScriptRoot\Bundle.wxs" -arch x64 -ext WixToolset.Bal.wixext -d "Version=$version" -d "Msi=$out" -d "Icon=$icon" -out $setup -pdbtype none -intermediateFolder "$temp\bundle"
 if($LASTEXITCODE){throw 'Web installer build failed'}

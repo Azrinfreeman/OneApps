@@ -206,7 +206,7 @@ fn unicode_tail() {
 
 #[test]
 fn live_reader_sees_changes_without_ui_frames() {
-    let Some(path) = std::env::var_os("QUANT_OCR_FIXTURE") else {
+    let Some(path) = std::env::var_os("ONEAPPS_OCR_FIXTURE") else {
         return;
     };
     let img = image::open(path).unwrap().to_rgb8();

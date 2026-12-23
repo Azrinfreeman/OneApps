@@ -129,7 +129,7 @@ pub fn worker() -> i32 {
         PathBuf::from(path)
     };
     let Ok(tmp) = tempfile::Builder::new()
-        .prefix("QUANT-Limiter-")
+        .prefix("OneApps-Limiter-")
         .tempdir_in(base)
     else {
         return 1;
@@ -411,8 +411,8 @@ impl Panel {
             ui.label(
                 RichText::new(tr(
                     en,
-                    "Limit se vypne při ukončení QUANT.",
-                    "The limit stops when QUANT exits.",
+                    "Limit se vypne při ukončení OneApps.",
+                    "The limit stops when OneApps exits.",
                 ))
                 .size(12.)
                 .color(MUTED),

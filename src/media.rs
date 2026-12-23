@@ -10,7 +10,7 @@ use windows::Win32::{
 use windows::core::HSTRING;
 #[path = "frames.rs"]
 mod frames;
-// The last chosen playback volume, kept while QUANT runs.
+// The last chosen playback volume, kept while OneApps runs.
 static VOLUME: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0x3f80_0000);
 struct Video {
     child: isize,
@@ -137,7 +137,7 @@ impl Preview {
     #[cfg(test)]
     pub fn demo() -> Self {
         Self {
-            path: "QUANT Clip 2026-12-13 11-18-11.mp4".into(),
+            path: "OneApps Clip 2026-12-13 11-18-11.mp4".into(),
             image: None,
             video: None,
             start: 0.,
@@ -781,7 +781,7 @@ impl App {
                         );
                     }
                 }
-                // Kind label in the top left corner, coloured like the rest of QUANT.
+                // Kind label in the top left corner, coloured like the rest of OneApps.
                 let (kind, dot) = match e.kind {
                     "clip" => (t("Klip", "Clip"), green()),
                     "recording" => (t("Záznam", "Recording"), Color32::from_rgb(255, 92, 108)),
